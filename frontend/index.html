@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fraud Detection System</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- 🔵 HEADER -->
+  <div class="header">
+    <h1>Fraud Detection System</h1>
+    <p>Upload transaction dataset to identify fraudulent activities</p>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="main-card">
+
+      <!-- 📤 UPLOAD -->
+      <div class="upload-section">
+        <input type="file" id="fileInput" accept=".csv">
+        <button id="uploadBtn">Upload & Analyze</button>
+      </div>
+
+      <!-- 📊 STATS CARDS -->
+      <div class="stats-row">
+        <div class="stat-card green">
+          <h4>Total Transactions</h4>
+          <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card red">
+          <h4>Fraud Transactions</h4>
+          <h2 id="fraudCount">0</h2>
+        </div>
+
+        <div class="stat-card blue">
+          <h4>Genuine Transactions</h4>
+          <h2 id="genuineCount">0</h2>
+        </div>
+      </div>
+
+      <!-- 📈 FRAUD PERCENTAGE -->
+      <h2 id="percentageText" class="percentage"></h2>
+
+      <!-- 📉 CHARTS -->
+      <div class="charts-row">
+        <div class="chart-box small">
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="chart-box small legend-box">
+          <ul>
+            <li><span class="dot green"></span> Genuine</li>
+            <li><span class="dot red"></span> Fraud</li>
+          </ul>
+        </div>
+
+        <div class="chart-box large">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 📋 TABLE -->
+      <p class="note">Showing first 200 records for performance optimization</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Amount</th>
+            <th>Prediction</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <!-- ⬇️ DOWNLOAD -->
+      <button id="downloadBtn">
+        Download Result CSV
+      </button>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+  <!-- JS EVENT BIND -->
+  <script>
+    document.getElementById("uploadBtn").addEventListener("click", uploadFile);
+    document.getElementById("downloadBtn").addEventListener("click", downloadCSV);
+  </script>
+
+</body>
+</html>
